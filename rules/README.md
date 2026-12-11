@@ -27,6 +27,8 @@ Every rule has:
 |---|---|---|
 | `PR` | **Process** — decision rights, change control, safety, disclosure, skills, the loop, commits | `process.md` |
 | `EV` | **Evidence** — what may be claimed, and what must be recorded | `evidence.md` |
+| `LD` | **Legal data** — provenance, versioning, original text, legal status, authority class | `legal-data.md` |
+| `SC` | **Source collection** — permission, transport security, preserving originals | `collection.md` |
 
 **A new domain is created when the first rule for it exists** — never empty.
 Typical later domains: data integrity (`DI`), identity (`ID`), architecture
