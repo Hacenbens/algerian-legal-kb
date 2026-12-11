@@ -640,3 +640,127 @@ FILE-0002, FILE-0010, FILE-0012, FILE-0014.
 none yet. This is an input to M01 (store raw and normalised text separately) and M03 (Arabic normalisation, OCR fallback).
 
 **Status:** open
+
+---
+
+### OBS-021 — Numbered texts are identified by type + "YY-N"; the number alone collides across types
+
+**Type:** data
+
+**Claim:**
+Numbered Algerian texts are cited as `<type> n° YY-N`. YY is the last two digits of the year in the text's own date, and N is a sequence that restarts per type.
+The same YY-N is reused by different types, so a number without its type does not identify a text.
+
+**Scope:**
+References in the 4 French Gazette issues with a text layer: F2005011, F2015071, F2022032, F2025088.
+
+**Measurement:**
+372 reference mentions; 162 distinct (type, number) pairs; 161 distinct numbers.
+1 number is shared by 2 types: **22-07** = Loi n° 22-07 of 5 May 2022 ("portant découpage judiciaire") and Décret exécutif n° 22-07 of 3 January 2022 (credit allocation).
+123 of 123 distinct dated references have a prefix equal to the last two digits of the Gregorian year in their date. 0 of 162 have a prefix that is not 2 digits.
+Types seen: loi 67, décret exécutif 36, ordonnance 28, décret présidentiel 22, loi organique 6, décret 2, décret législatif 1.
+
+**Method:**
+Regex `(Loi organique|Loi|Ordonnance|Décret législatif|Décret présidentiel|Décret exécutif|Décret|Arrêté…|Décision|Règlement) n° NN-NNNN [du … correspondant au D Month YYYY]`
+over line-joined `pdftotext` output. Year check: prefix compared with YYYY mod 100. The collision was confirmed by reading both contexts.
+
+**Source / snapshot:**
+FILE-0001, FILE-0009, FILE-0011, FILE-0013.
+
+**Implication:**
+A natural key must include the type. A 4-digit year can be derived from the text's date and need not be guessed from the 2-digit prefix.
+
+**Decision:**
+Input to M01 investigation I-01 (document identity).
+
+**Status:** acted
+
+---
+
+### OBS-022 — Arrêtés and décisions carry no number, and (type, date) does not identify them
+
+**Type:** data
+
+**Claim:**
+Arrêtés (including interministerial ones) and décisions are cited by type and date only. Two different acts can share the same type and date.
+
+**Scope:**
+The 3 French issues F2005011, F2015071, F2022032.
+
+**Measurement:**
+66 of 66 arrêté/décision mentions are "… du <date>", and 0 are "… n°" (15 + 25 + 26).
+Of the 18 acts whose full heading the regex captured, at least 3 (type, date) keys are shared by 2 different acts. For example, F2022032 has 2 different "Arrêté du … 3 mars 2022": one amends an earlier arrêté, the other sets the composition of joint committees.
+
+**Method:**
+`grep -oiE "(Arrêté( interministériel)?|Décision) du [0-9]"` versus `"… n° ?[0-9]"`. Distinct headings were extracted with a bounded regex and grouped by (type, Gregorian date).
+
+**Source / snapshot:**
+FILE-0009, FILE-0011, FILE-0013.
+
+**Implication:**
+Unnumbered acts need an identity component beyond type and date, such as the issuer or an ordinal of first publication. The regex covered 18 of 66 mentions, so 3 is a lower bound.
+
+**Decision:**
+Input to M01 investigation I-01 (document identity).
+
+**Status:** acted
+
+---
+
+### OBS-023 — The French Gazette declares itself a translation; the Arabic edition is the original
+
+**Type:** data
+
+**Claim:**
+French Gazette issues are labelled "(TRADUCTION FRANÇAISE)" in their masthead, and the price list distinguishes "Edition originale" from "Edition originale et sa traduction".
+
+**Scope:**
+The 4 French issues with a text layer (2005–2025).
+
+**Measurement:**
+4 of 4 have "TRADUCTION FRANÇAISE" in their first 40 lines. 2 of 4 (2005, 2015) also have "Edition originale et sa traduction" there; F2025088 shows the same wording on its cover (OBS-012 extract).
+
+**Method:**
+`head -40 F*.txt | grep -ciE 'TRADUCTION FRAN'`.
+
+**Source / snapshot:**
+FILE-0001, FILE-0009, FILE-0011, FILE-0013.
+
+**Implication:**
+The Arabic and French expressions are not symmetric. The model must record which expression is the original and which is a translation, and must not treat them as equal.
+Scanned French issues (OBS-018) were not checked.
+
+**Decision:**
+Input to M01 investigation I-01 (document identity) and I-05.
+
+**Status:** acted
+
+---
+
+### OBS-024 — Reference numbers in Arabic text layers cannot be matched reliably by text
+
+**Type:** data
+
+**Claim:**
+In the Arabic editions, the reference number of the edition's own main text is not found in its written order.
+
+**Scope:**
+A2015071 (15-20), A2022032 (22-09), A2025088 (25-17).
+
+**Measurement:**
+Written order found: 0 of 3. Reversed order ("20-15", "17-25") found in 2 of 3 (2 matches each).
+A2022032: 0 matches for 22-09 or 09-22, even after NFKC folding, Arabic-Indic digit folding and bidi-control removal (while 59-75 is found 4 times with bidi controls kept).
+
+**Method:**
+`grep -oE "(^|[^0-9])NN-NN([^0-9]|$)"`; Python: `unicodedata.normalize('NFKC')`, digit `str.translate`, removal of U+200E/F and U+202A–E, then regex.
+
+**Source / snapshot:**
+FILE-0002, FILE-0012, FILE-0014.
+
+**Implication:**
+Linking an Arabic edition to its Work cannot depend on finding the reference number in the Arabic text. The link must come from the publication itself (same Gazette issue number and date, same position) or from human validation.
+
+**Decision:**
+Input to M01 investigation I-01 (document identity) and I-05.
+
+**Status:** acted
