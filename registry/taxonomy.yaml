@@ -1,6 +1,6 @@
 # D00.02 — Legal domain taxonomy and document types (machine-readable, operative per PR-03).
 # A document may belong to several domains (many-to-many). Authority classes: LD-05.
-version: 0.1.0
+version: 0.2.0
 date: 2026-12-11
 
 domains:
@@ -102,6 +102,7 @@ document_types:
   - {id: organic_law,         fr: "Loi organique",              ar: "قانون عضوي",          class: primary_legislation}
   - {id: law,                 fr: "Loi",                        ar: "قانون",              class: primary_legislation}
   - {id: ordinance,           fr: "Ordonnance",                 ar: "أمر",                class: primary_legislation}
+  - {id: legislative_decree,  fr: "Décret législatif (1992–1994)", ar: "مرسوم تشريعي",   class: primary_legislation}
   - {id: presidential_decree, fr: "Décret présidentiel",        ar: "مرسوم رئاسي",         class: primary_legislation}
   - {id: executive_decree,    fr: "Décret exécutif",            ar: "مرسوم تنفيذي",        class: primary_legislation}
   - {id: ministerial_order,   fr: "Arrêté (ministériel, interministériel)", ar: "قرار",   class: primary_legislation}
