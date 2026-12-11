@@ -17,8 +17,11 @@ make is still a governance failure.
 | recording an observation with its count | agent, alone — and **required** (`EV-01`) |
 | **overriding or relaxing a rule in `rules/`** | **human**, and the rule changes in writing first (`PR-02`) |
 | **merging to a protected branch, releasing, deleting history** | **human** |
-<!-- FILL: project-specific human decisions — thresholds, weights, vocabularies,
-adding a dependency or data source, pricing, anything encoding a human situation. -->
+| **adding a source, or changing its priority or `collection_permission`** (`SC-01`) | **human** |
+| **accepting an ADR, accepting a milestone, changing the scope** (ADR-002) | **human** |
+| **marking a legal record as validated or setting its legal status** (`LD-04`) | **human** (hybrid pipeline) |
+| **downloading documents from a source** before its permission is established | **human**, per request |
+| **adding a runtime dependency or infrastructure component** | **human**, via an ADR |
 
 **Rule.** Approval in one context does not extend to the next.
 
@@ -57,8 +60,9 @@ contract, **the machine-readable one is operative** and the difference is a defe
 |---|---|
 | `records/observations.md` | the append-only audit trail (`EV-03`) |
 | `docs/architecture/decisions/` | the decision trail (`EV-03`) |
-<!-- FILL: data snapshots, user-provided evidence, credentials stores, anything
-git cannot recover (check .gitignore). -->
+| collected original files and their hashes (store chosen in M02) | the evidence behind `LD-01`; sources replace files in place (`SC-03`) |
+| `registry/` | the operative source registry, taxonomy and inventory |
+| validation records (from M04) | human judgements that cannot be regenerated |
 
 **Rule.** Before a destructive change, a safety tag is created
 (`git tag -a pre-<what>-<date>`).

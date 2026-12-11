@@ -33,8 +33,9 @@ duplication permitted anywhere in this repository.
 
 ## 2. Project identity
 
-<!-- FILL: ≤ 10 lines. The one question this project answers, for whom, and its
-current status. Detail belongs in docs/business/project-purpose.md. -->
+**algerian-legal-kb** answers this question: *what does Algerian financial, commercial and business law say on a point, in which official text and version, and how has it changed?*
+The answers come from a traceable, bilingual (AR/FR), version-aware knowledge base served by an API to a research team and to AI applications (ADR-002).
+**Status:** Milestone 00 (research and scope) is in review; see `docs/milestones/m00/README.md`. No pipeline code exists yet.
 
 **The governing principle:**
 
@@ -51,11 +52,13 @@ each one must be defined in `rules/` and only restated here.
 
 | id | rule |
 |---|---|
-<!-- FILL: the 3–5 rules whose violation silently corrupts results. Add them to
-rules/ first (amend-governance), then list them here by id. Until then this table
-is intentionally empty. -->
+| `LD-01` | every published record traces to an official publication (source, issue or URL, page, file hash, extraction run) |
+| `LD-02` | historical states are never overwritten; changes create versions or relationships |
+| `LD-03` | original legal text is never rewritten by a machine; machine output is a separate field |
+| `LD-04` | legal status (in force, repealed, dates) is never asserted without a recorded source; otherwise `unknown` |
+| `SC-02` | TLS verification is never disabled; pin the missing intermediate instead |
 
-**The dominant risk:** <!-- FILL: the failure that runs green and lies. -->
+**The dominant risk:** serving the **wrong version** of a provision, or calling it in force when that is unproven. The pipeline runs green and the answer looks authoritative (`LD-04`).
 
 ## 4. Context Discovery Protocol
 
@@ -99,8 +102,11 @@ promoted from observed practice, never written ahead of it.
 | **Governance change** | `rules/README.md` + the `amend-governance` skill |
 | **Scope question** | `docs/business/project-purpose.md` |
 | **Completion** | `rules/process.md` (`PR-05`) |
-<!-- FILL: one row per recurring task category, e.g.
-| **New endpoint** | `docs/api/README.md` + `rules/<domain>.md` | -->
+| **Milestone work / acceptance** | `docs/project-plan.md` + `docs/milestones/<mNN>/README.md` |
+| **Adding or changing a source** | `registry/sources.csv` + `docs/milestones/m00/source-registry.md` + `rules/collection.md` |
+| **Inventory / classification** | `registry/document-inventory.csv` + `registry/taxonomy.yaml` + `rules/legal-data.md` (`LD-05`) |
+| **Collector / connector code** | `rules/collection.md` + the source's OBS entries |
+| **Data model, versioning, API output** | `rules/legal-data.md` + `docs/milestones/m00/requirements.md` |
 
 ### If no category matches
 
@@ -118,11 +124,13 @@ The order is not copied here.
 ```
 CLAUDE.md                     Layer 0 — this router
 rules/                        RULES — by id, one file per domain
-docs/                         KNOWLEDGE
+\1  project-plan.md               milestones M00–M08 and their acceptance criteria
+  milestones/m00/               Milestone 00 deliverables
   business/                     why the project exists, its scope
   architecture/decisions/       RECORD — ADR series (ADR-###)
   open-work.md                  what is owed
-records/observations.md       RECORD — the observation ledger (OBS-###)
+registry/                     machine-readable taxonomy, source registry, inventory (operative, PR-03)
+\1 — the observation ledger (OBS-###)
 .claude/skills/               WORKFLOWS — one directory per skill (§5)
 .gitworkflow.yml              git-workflow config (strict mode)
 ```
