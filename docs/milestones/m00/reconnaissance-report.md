@@ -2,7 +2,7 @@
 
 **KNOWLEDGE.** Results of experiments E01–E07, run on 2026-12-11 with read-only HTTP requests (curl, HEAD where possible) and a browser.
 The evidence is in the ledger. This report summarises it and cites the entries; it does not replace them.
-**No document content was downloaded or read.** Every claim concerns availability, format, structure and access.
+Until the owner's approval, no document content was downloaded. One sample was then collected and analysed: JORA 2025/088 FR (OBS-012, OBS-013).
 
 | exp | source | result | evidence |
 |---|---|---|---|
@@ -23,13 +23,13 @@ The evidence is in the ledger. This report summarises it and cites the entries; 
 | formats | ✔ PDF | ✔ PDF/ZIP | HTML | ✔ PDF | HTML | PDF/HTML | HTML/PDF |
 | languages | ✔ AR+FR | AR (2026) | — | FR seen | FR | FR+AR | EN/FR |
 | publication metadata | issue/year | posting date | — | in link text | — | — | — |
-| text layer or scanned | **not checked** | **not checked** | — | **not checked** | — | **not checked** | — |
+| text layer or scanned | ✔ born-digital (2025/088) | **not checked** | — | **not checked** | — | **not checked** | — |
 | older versions kept | ✔ back to 1962 | 2025 page kept | — | ✔ (1992 regulation) | — | — | — |
 | change detection | ✔ probe `last+1` | yearly page | — | page diff | sitemap | page diff | page diff |
-| collection permitted | **unestablished** | **unestablished** | **unestablished** | **unestablished** | **unestablished** | **unestablished** | **unestablished** |
+| collection permitted | ✔ granted (ADR-004) | ✔ granted (ADR-004) | **unestablished** | **unestablished** | **unestablished** | **unestablished** | **unestablished** |
 
 ## Not done in M00 (carried forward)
 
-1. **Text layer or scanned**, per source: this needs one sample PDF per source, which requires the owner's approval to download.
-2. **Terms of use** of each site (OBS-004, OBS-011): this needs reading the legal notices, then a decision by the owner (`SC-01`).
+1. **Text layer or scanned** for DGI, BoA and MJ (JORADP done, OBS-013), and for older Gazette years, which may be scanned.
+2. **Terms of use**: none found for JORADP or DGI (OBS-014). AAPI and the Ministry of Commerce are still to be reviewed (OBS-011).
 3. **Customs (P2)** and the **Ministry of Commerce (P2)**: their structure was not inspected.

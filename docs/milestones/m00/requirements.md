@@ -1,6 +1,6 @@
 # D00.05 — Requirements specification
 
-**KNOWLEDGE.** Functional and non-functional requirements. Ids are stable; the milestone that delivers each requirement is in brackets.
+**KNOWLEDGE.** Functional and non-functional requirements, **approved by the project owner on 2026-12-11**. Ids are stable; the milestone that delivers each requirement is in brackets.
 
 ## Functional requirements
 

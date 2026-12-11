@@ -6,11 +6,12 @@
 
 | value | meaning | count |
 |---|---|---|
-| `url-verified` | the source URL was observed to exist on 2026-12-11; the document content has **not** been read | 14 |
-| `unverified-claim` | reference taken from the planning conversation; not yet checked against the source | 1 (Law 25-17) |
+| `content-verified` | the collected original was read and its identity confirmed | 2 (INV-0001, INV-0002, OBS-012) |
+| `url-verified` | the source URL was observed to exist on 2026-12-11; the document content has **not** been read | 12 |
+| `unverified-claim` | reference taken from the planning conversation; not yet checked against the source | 0 |
 | `to-identify` | known document; its reference or Gazette issue is still to be located | 2 (LF 2025, Code de commerce) |
 
-No row is `content-verified` yet. That requires reading the PDFs, which in turn requires the owner's approval to download them (open work).
+Collected files and their hashes are listed in `registry/collected-files.csv` (`SC-03`).
 
 ## Why this pilot set
 
