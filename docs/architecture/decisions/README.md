@@ -17,6 +17,7 @@ options
 | [ADR-002](ADR-002-project-direction-for-milestone-00.md) | Cover Algerian business law in AR and FR, with hybrid validation, for research and AI consumers | **accepted** | 2026-12-11 |
 | [ADR-003](ADR-003-pilot-vertical-fiscal-first.md) | Build the first vertical slice on fiscal legislation | **accepted** | 2026-12-11 |
 | [ADR-004](ADR-004-grant-automated-collection-joradp-dgi.md) | Grant automated collection from JORADP and DGI | **accepted** | 2026-12-11 |
+| [ADR-005](ADR-005-split-collection-and-reuse-permission.md) | Split collection permission into access, collection and reuse | rejected | 2026-12-11 |
 
 ## When to write one
 
