@@ -343,3 +343,104 @@ robots.txt is a technical permission, not a reuse licence. The terms of use were
 none yet. The terms-of-use review is open work.
 
 **Status:** open
+
+---
+
+### OBS-012 — JORA 2025/088 (FR) contains only Law 25-17 of 14 Dec 2025, the Finance Law for 2026
+
+**Type:** data
+
+**Claim:**
+French Gazette issue 88 of 2025 is dated 31 December 2025 (11 Rajab 1447). Its table of contents lists one text: "Loi n° 25-17 du 23 Joumada Ethania 1447
+correspondant au 14 décembre 2025 portant loi de finances pour 2026". The law is signed "Fait à Alger, le … 14 décembre 2025".
+
+**Scope:**
+`data/originals/joradp/2025/F2025088.pdf`, SHA-256 `e1f074005b7b3504029f06e972dd1f2550f2f1bf1fdc845dc7bfaaf81e977be2`.
+
+**Measurement:**
+1 of 1 entries in the SOMMAIRE (page 2) is Law 25-17. The signature date (14 Dec 2025) differs from the issue date (31 Dec 2025): 2 distinct dates for one text.
+
+**Method:**
+`pdftotext -layout F2025088.pdf - | head -60`; `grep -n "25-17\|Fait à Alger"` on the extracted text.
+
+**Source / snapshot:**
+https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025088.pdf, retrieved 2026-12-11T16:24:38Z (owner-approved download).
+
+**Implication:**
+Enactment (signature) date and publication date must be separate fields, as `LD-04` already requires. The planning conversation's claim is confirmed.
+
+**Decision:**
+INV-0001 and INV-0002 set to `content-verified`; INV-0002 dates filled in (enacted 2025-12-14, published 2025-12-31).
+
+**Status:** acted
+
+**Resolves:** OBS-002 — the claim it left unverified is now verified.
+
+---
+
+### OBS-013 — The 2025/088 PDF is born-digital; naive "Art. N" detection mixes the law's own articles with quoted articles of amended codes
+
+**Type:** data
+
+**Claim:**
+The file has a full text layer: it was produced with QuarkXPress 20 and Acrobat Distiller, with 5 embedded Type 1C fonts, so no OCR is needed.
+The law has 176 own articles ("Article 1er" plus "Art. 2" to "Art. 176"). Line-start article headings also match articles quoted from the codes being amended.
+
+**Scope:**
+Same file as OBS-012 (94 pages, PDF 1.6, not encrypted).
+
+**Measurement:**
+- Text per page: 1 of 94 pages has fewer than 200 non-space characters (page 2, the table of contents, 170 characters). The extracted text is 397,889 bytes and 40,038 words.
+- Line-start `Art. N`: 208 lines, 184 unique labels, maximum number 403. 139 further lines start with `« Art. N` (quoted).
+- Strict pattern `^Art. N. —`: 177 matches. 175 form the sequence 2…176. 2 are quoted code articles (378, 379, inserted by Art. 64 into the code des impôts indirects without a leading «).
+- 351 occurrences of "sans changement", the partial-amendment notation ("… (sans changement jusqu'à) …").
+- PDF CreationDate 2026-01-04 13:56 CET; HTTP Last-Modified 2026-01-04 12:56:50 GMT, which is 4 days after the issue date.
+
+**Method:**
+`pdfinfo`, `pdffonts`; `pdftotext -f p -l p` per page; `grep -cE '^\s*Art\. ?[0-9]+'`, `grep -cE '^\s*«\s*Art\.'`, and a sequence check on `^Art\. ?[0-9]+\.? ?—` with awk; `grep -c "sans changement"`.
+
+**Source / snapshot:**
+As OBS-012.
+
+**Implication:**
+(1) M03 article segmentation needs quote-block awareness (a quoted block's later lines carry no «), not a line regex.
+(2) Finance Law amendments are partial ("sans changement jusqu'à"), so an amended article's new text cannot be reconstructed from the amending law alone. The base text is needed. This is an input to the M01 versioning model.
+(3) The served file was produced after publication, so files can change after the issue date. This supports `SC-03`.
+
+**Decision:**
+none yet. These are inputs to M01 (versioning) and M03 (segmentation).
+
+**Status:** open
+
+---
+
+### OBS-014 — Neither JORADP nor DGI publishes terms of use; DGI states "Tous droits réservés"
+
+**Type:** environment
+
+**Claim:**
+No terms-of-use or legal-notice link was found on the JORADP or DGI pages inspected. The DGI footer reads "© Copyright {2024}, Tous droits réservés, Développé par la Direction Générale des Impôts".
+The SGG page lists among its services "la reproduction et la commercialisation des CD ROM élaborés par le service informatique du Secrétariat Général".
+
+**Scope:**
+JORADP `/HFR/Accueil.htm` and `/hfr/Sgg.htm`; DGI `codes-fiscaux-ar` and the Finance Law list page.
+
+**Measurement:**
+0 of 4 pages have a link whose text or URL matches `mention|condition|légal|utilisation|confidential|شروط|قانوني` (the only match is DGI's "دفاتر الشروط", meaning tender specifications, which is unrelated).
+2 of 2 DGI pages carry the "Tous droits réservés" footer. JORADP robots.txt is absent (OBS-004).
+
+**Method:**
+Regex over the `<a>` elements and the © text of the saved pages (recon of 2026-12-11).
+
+**Source / snapshot:**
+2026-12-11.
+
+**Implication:**
+The permission to collect cannot be derived from published terms. It rests on the owner's decision.
+
+**Decision:**
+The owner granted automated collection from JORADP and DGI on 2026-12-11, in writing in the session.
+
+**Status:** acted
+
+**Resolves:** OBS-004 — the collection-permission question for JORADP is decided by the owner.
