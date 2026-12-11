@@ -2,3 +2,8 @@
 # versioned in git; their hashes and provenance are in registry/collected-files.csv.
 # The durable store is chosen in M02.
 data/originals/
+
+# Python bytecode
+__pycache__/
+*.pyc
+.pytest_cache/
