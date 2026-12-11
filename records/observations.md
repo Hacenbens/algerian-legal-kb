@@ -512,3 +512,131 @@ Knowledge documents restate the 2025/2026 counts as "last file found" rather tha
 **Status:** acted
 
 **Supersedes:** OBS-002 — the measurement stands; the title's "88 issues" and "85 published" overstate it.
+
+---
+
+### OBS-017 — 13 Gazette PDFs collected for the M01 test datasets; one first attempt was truncated and discarded
+
+**Type:** environment
+
+**Claim:**
+All 13 owner-approved files (AR 2025/088, and FR + AR for 1975/101, 1993/027, 1996/077, 2005/011, 2015/071, 2022/032) are stored complete.
+The first download of A1975101 timed out partway; that partial file was deleted and fetched again.
+
+**Scope:**
+`data/originals/joradp/{1975,1993,1996,2005,2015,2022,2025}/`, listed in `registry/collected-files.csv` (FILE-0002 – FILE-0014).
+
+**Measurement:**
+14 of 14 files on disk (13 new plus F2025088) have a size equal to their HTTP `Content-Length`. 14 of 14 pass `qpdf --check`.
+2 of 14 (F2025088, A2025088) pass with warnings: linearization hint-table mismatches only, no structural error.
+The first A1975101 attempt received 3,453,353 of 4,276,768 B (curl timeout after 180 s); the second received 4,276,768 B.
+
+**Method:**
+`curl -D headers -o file` per URL (OBS-001 pattern), 2 s apart; `stat -c%s` compared with `Content-Length`; `sha256sum`; `qpdf --check`.
+
+**Source / snapshot:**
+www.joradp.dz, 2026-12-11 (permission: ADR-004).
+
+**Implication:**
+HTTP 200 alone does not prove a complete file. A connector must compare the received size with `Content-Length` and reject partial files (`SC-03`).
+
+**Decision:**
+The manifest records size and SHA-256 for each file. A size check is an M02 connector requirement.
+
+**Status:** acted
+
+---
+
+### OBS-018 — Gazette issues from 1975–1996 are scanned images without a text layer; 2005 onward are born-digital
+
+**Type:** data
+
+**Claim:**
+The 6 files for 1975/101, 1993/027 and 1996/077 (FR and AR) are image scans with no fonts and no extractable text. The 8 files from 2005 onward carry embedded fonts and a text layer.
+
+**Scope:**
+The 14 collected Gazette PDFs.
+
+**Measurement:**
+Scanned: 6 of 6 files from 1996 or earlier. Creator "Acrobat 3.0 Scan Plug-in", 0 fonts, 0 words, and 299 of 299 pages have fewer than 200 non-space characters
+(A1975101 84 pages, F1975101 62, A1993027 64, F1993027 46, A1996077 24, F1996077 19).
+Born-digital: 8 of 8 files from 2005 or later have 4–9 embedded fonts and 13,415–41,288 extracted words. Only 1 of their 337 pages is low-text (F2025088 page 2, OBS-013).
+
+**Method:**
+`pdfinfo` (Creator, Producer, Pages); `pdffonts | tail -n +3 | wc -l`; `pdftotext -f i -l i | tr -d '[:space:]' | wc -c` per page; `wc -w`.
+
+**Source / snapshot:**
+`registry/collected-files.csv`, 2026-12-11.
+
+**Implication:**
+The base text of the Code de commerce (1975) and its first two amendments (1993, 1996) are available only through OCR, in both languages. M03 needs OCR, and the accuracy of OCR'd legal text must be validated by humans (`LD-03`).
+
+**Decision:**
+none yet. This is an input to M01 (provenance of OCR'd text) and M03 (OCR engine choice, an ADR then).
+
+**Status:** open
+
+---
+
+### OBS-019 — The French 2005, 2015 and 2022 issues contain the Code de commerce amendments listed by MJ
+
+**Type:** data
+
+**Claim:**
+F2005011, F2015071 and F2022032 each contain the amending law that MJ lists (OBS-015), titled "modifiant et complétant l'ordonnance n° 75-59".
+
+**Scope:**
+The 3 French issues with a text layer in the Code de commerce dataset.
+
+**Measurement:**
+3 of 3 confirmed:
+- F2005011 l.80: "Loi n° 05-02 du 27 Dhou El Hidja 1425 correspondant au 6 février 2005 modifiant et complétant l'ordonnance n° 75-59" (75-59 cited 14 times).
+- F2015071 l.81: "Loi n° 15-20 du 18 Rabie El Aouel 1437 correspondant au 30 décembre 2015 modifiant et complétant l'ordonnance n° 75-59" (8 times).
+- F2022032 l.94: "Loi n° 22-09 du 4 Chaoual 1443 correspondant au 5 mai 2022 modifiant et complétant l'ordonnance n° 75-59 du 26 septembre 1975" (7 times).
+The 1975, 1993 and 1996 issues cannot be checked without OCR (OBS-018).
+
+**Method:**
+`pdftotext`; `grep -nE "^ *Loi n° (05-02|15-20|22-09)"` and `grep -c 75-59` on the extracted text.
+
+**Source / snapshot:**
+FILE-0009, FILE-0011, FILE-0013 (`registry/collected-files.csv`).
+
+**Decision:**
+INV-0020, INV-0021 and INV-0022 become content-verified. INV-0011, INV-0018 and INV-0019 stay url-verified until OCR.
+
+**Status:** acted
+
+---
+
+### OBS-020 — Arabic text layers are not directly usable: reversed numbers, presentation forms and one unmapped legacy font
+
+**Type:** data
+
+**Claim:**
+Text extracted from Arabic Gazette PDFs that have a text layer needs normalisation before it can be indexed or segmented. In one case (2005) the text is unusable.
+
+**Scope:**
+A2005011, A2015071, A2022032, A2025088 (Arabic with a text layer).
+
+**Measurement:**
+- **Unusable:** A2005011 has 0 Arabic code points in 20,879 extracted tokens. Its fonts are legacy Mac Arabic (Geezah, KufiStandardGK), so the output is Latin mojibake.
+- **Presentation forms** (U+FB50–FDFF, FE70–FEFF) as a share of Arabic code points: A2015071 55.3%, A2022032 5.5%, A2025088 85.0%. Bidi control characters: 12,014 / 9,978 / 24,616.
+- **Reversed reference numbers:** "59-75" ×6 (A2005011, in its digits), ×8 (A2015071) for 75-59; "17-25" ×2 for 25-17 (A2025088).
+  Mixed digit systems: A2022032 has "٥9-7٥" ×4 and 1,245 Arabic-Indic digits; A2025088 has 7,164.
+- **False positive:** "93-08" in A2015071 is part of "293-08", not décret législatif 93-08.
+
+**Method:**
+`pdftotext` (default mode); Python count of code-point ranges; `grep -oE "[0-9٠-٩]{2}\s*-\s*[0-9٠-٩]{2}" | sort | uniq -c`; `pdffonts A2005011.pdf`.
+
+**Source / snapshot:**
+FILE-0002, FILE-0010, FILE-0012, FILE-0014.
+
+**Implication:**
+(1) Arabic processing needs NFKC folding of presentation forms, removal of bidi controls, digit normalisation and logical-order handling of numbers, all as a derived layer that keeps the raw extraction (`LD-03`).
+(2) Reference matching must use bounded patterns (the "293-08" case).
+(3) A text layer does not guarantee usable text. Each file needs a usability check, with OCR as the fallback.
+
+**Decision:**
+none yet. This is an input to M01 (store raw and normalised text separately) and M03 (Arabic normalisation, OCR fallback).
+
+**Status:** open
