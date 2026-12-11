@@ -1,0 +1,26 @@
+# .gitworkflow.yml — read by the git-workflow skill and its commit-msg hook.
+# Flat "key: value" only. Lists are space-separated. Empty = feature off.
+
+mode: strict            # standard | strict
+branching: trunk          # trunk | gitflow
+merge: merge             # squash | merge | rebase   (done by a human on GitHub)
+main: main
+develop: develop          # gitflow only
+protect_main: true        # hook refuses commits directly on main/develop
+branch_format: '{type}/{ticket}-{slug}'
+max_branch_days: 7
+
+types: feat fix perf refactor test docs style build ci chore revert
+scopes: ''                # e.g. 'auth wallet api infra' — empty = any scope
+max_header: 72
+ticket_pattern: ''        # e.g. 'REQ-[0-9]+' — required in feat/fix/perf/refactor commits
+
+tag_prefix: v
+changelog: CHANGELOG.md
+
+# --- strict mode ---
+strict_types: governance data
+ref_pattern: '\b((OBS|ADR)-[0-9]{3}|[A-Z]{2}-[0-9]{2})\b'
+ref_sources: 'rules records docs/architecture/decisions'
+refs_optional: chore style ci build
+audit_cmd: 'python3 .claude/skills/audit-governance/scripts/checks.py'
