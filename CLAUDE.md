@@ -106,7 +106,9 @@ promoted from observed practice, never written ahead of it.
 | **Adding or changing a source** | `registry/sources.csv` + `docs/milestones/m00/source-registry.md` + `rules/collection.md` |
 | **Inventory / classification** | `registry/document-inventory.csv` + `registry/taxonomy.yaml` + `rules/legal-data.md` (`LD-05`) |
 | **Collector / connector code** | `rules/collection.md` + the source's OBS entries |
-| **Data model, versioning, API output** | `rules/legal-data.md` + `docs/milestones/m00/requirements.md` |
+| **Data model, versioning, API output** | `rules/legal-data.md` + `docs/milestones/m00/requirements.md` + `docs/milestones/m01/README.md` |
+| **Identity, URIs, references** | `docs/milestones/m01/i01-document-identity.md` + ADR-006 + `scripts/derive_work_uri.py` |
+| **Running the checks** | `uv run --no-project --with pytest python -m pytest -q tests/` + the `audit-governance` skill |
 
 ### If no category matches
 
@@ -129,7 +131,10 @@ rules/                        RULES — by id, one file per domain
   business/                     why the project exists, its scope
   architecture/decisions/       RECORD — ADR series (ADR-###)
   open-work.md                  what is owed
-registry/                     machine-readable taxonomy, source registry, inventory (operative, PR-03)
+registry/                     machine-readable taxonomy, source registry, inventory, collected-file manifest (operative, PR-03)
+scripts/                      implementation (currently: Work URI derivation)
+tests/                        pytest; test names cite the OBS id they pin (PR-13)
+data/originals/               collected original files, git-ignored; provenance in registry/collected-files.csv
 \1 — the observation ledger (OBS-###)
 .claude/skills/               WORKFLOWS — one directory per skill (§5)
 .gitworkflow.yml              git-workflow config (strict mode)
