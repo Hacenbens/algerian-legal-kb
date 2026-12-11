@@ -444,3 +444,37 @@ The owner granted automated collection from JORADP and DGI on 2026-12-11, in wri
 **Status:** acted
 
 **Resolves:** OBS-004 — the collection-permission question for JORADP is decided by the owner.
+
+---
+
+### OBS-015 — The Code de commerce is Ordonnance 75-59 (JO 1975/101), amended by 5 texts listed on the MJ portal
+
+**Type:** data
+
+**Claim:**
+The Ministry of Justice page "Principaux textes législatifs et réglementaires nationaux relatifs au commerce et aux affaires" lists
+"Ordonnance n° 75-59 du 26 septembre 1975 portant code de commerce (Journal officiel n° 101, année 1975)". It says the ordinance was "Modifiée et complétée par"
+5 texts, each with its Gazette issue, and links a French PDF for each. The JORADP Gazette 1975/101 exists in both languages.
+
+**Scope:**
+The Code de commerce entry of that MJ page; JORADP 1975/101.
+
+**Measurement:**
+6 texts in the entry: 75-59 (JO 101/1975), décret législatif 93-08 (JO 27/1993), ordonnance 96-27 (JO 77/1996), loi 05-02 (JO 11/2005),
+loi 15-20 (JO 71/2015), loi 22-09 (JO 32/2022). JORADP 1975/101: FR `200 application/pdf` 6,164,541 B; AR `200 application/pdf` 4,276,768 B.
+
+**Method:**
+`curl` of `https://droit.mjustice.gov.dz/fr/content/principaux-textes-l%C3%A9gislatifs-et-r%C3%A9glementaires-nationaux-relatifs-au-commerce-et-aux-affaires`.
+Regex `(Décret législatif|Ordonnance|Loi) n° N-N … (Journal officiel n° N, année N)` over the de-tagged block from "Ordonnance n° 75-59" to the next "•".
+HEAD on `FTP/JO-FRANCAIS/1975/F1975101.pdf` and `FTP/jo-arabe/1975/A1975101.pdf`.
+
+**Source / snapshot:**
+droit.mjustice.gov.dz and www.joradp.dz, 2026-12-11.
+
+**Implication:**
+The MJ list is a secondary compilation. Whether these 5 are **all** the amendments is not established. The Gazette references allow each one to be collected from JORADP (OBS-001).
+
+**Decision:**
+INV-0011 becomes url-verified with its Gazette issue, and the 5 amending texts are added to the inventory as a COM amendment-chain test set.
+
+**Status:** acted
