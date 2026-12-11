@@ -1,4 +1,4 @@
-"""Tests for Work URI derivation (M01 I-01, ADR-006 proposed). Each test cites the observation it pins."""
+"""Tests for Work URI derivation (M01 I-01, ADR-006, ID-01..ID-03). Each test cites the observation it pins."""
 import importlib.util
 import pathlib
 

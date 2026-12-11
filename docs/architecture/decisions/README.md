@@ -18,7 +18,7 @@ options
 | [ADR-003](ADR-003-pilot-vertical-fiscal-first.md) | Build the first vertical slice on fiscal legislation | **accepted** | 2026-12-11 |
 | [ADR-004](ADR-004-grant-automated-collection-joradp-dgi.md) | Grant automated collection from JORADP and DGI | **accepted** | 2026-12-11 |
 | [ADR-005](ADR-005-split-collection-and-reuse-permission.md) | Split collection permission into access, collection and reuse | rejected | 2026-12-11 |
-| [ADR-006](ADR-006-legal-document-identity-model.md) | Identify legal texts at four levels with a canonical language-neutral URI | proposed | 2026-12-11 |
+| [ADR-006](ADR-006-legal-document-identity-model.md) | Identify legal texts at four levels with a canonical language-neutral URI | **accepted** | 2026-12-11 |
 
 ## When to write one
 

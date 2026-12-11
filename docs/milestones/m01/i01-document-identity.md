@@ -1,6 +1,6 @@
 # M01 · I-01 — Legal document identity
 
-**KNOWLEDGE.** Investigation I-01 of Milestone 01. The decision it supports is **ADR-006 (proposed)**. Once accepted, its invariants become rules in a new `ID` rule domain.
+**KNOWLEDGE.** Investigation I-01 of Milestone 01. The decision it supports is **ADR-006 (accepted 2026-12-11)**. Its invariants are rules `ID-01` – `ID-03` (`rules/identity.md`).
 
 **Question:** how is a legal text identified independently of its PDFs, language editions and consolidated copies?
 
@@ -91,4 +91,4 @@ Each of these is "pending" by design. The script never invents an identity.
 
 > Every inventory row has either a canonical identity or an explicit, evidence-backed reason why not, and no two rows share an identity.
 
-**Met:** 19 assigned, 3 pending with reasons, 0 conflicts (test `test_inventory_has_no_uri_conflicts`). It becomes binding when the owner accepts ADR-006.
+**Met:** 19 assigned, 3 pending with reasons, 0 conflicts (test `test_inventory_has_no_uri_conflicts`). Binding since ADR-006 was accepted (`ID-01` – `ID-03`).

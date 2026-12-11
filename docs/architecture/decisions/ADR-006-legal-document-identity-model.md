@@ -2,11 +2,12 @@
 
 | | |
 |---|---|
-| status | **proposed** — awaiting the project owner's acceptance (`PR-01`) |
+| status | accepted |
+| decided by | the project owner (human), in writing on 2026-12-11 (`PR-01`) |
 | date | 2026-12-11 |
 | supersedes | — |
 | superseded by | — |
-| rules created | — (on acceptance: an `ID` rule domain, see Consequences) |
+| rules created | ID-01, ID-02, ID-03 |
 
 ## Context
 
@@ -26,7 +27,7 @@ M01 investigation I-01 asks how a legal text is identified independently of its 
    *Work* (the legal act) → *Expression* (a language version, original or translation, at a version date) → *Manifestation* (a published embodiment: JORA issue, MJ copy, DGI edition) → *Item* (one stored file, identified by its SHA-256). Each level has an immutable surrogate key. The Work also gets a readable URI built from the taxonomy type, the year and the number, or, for unnumbered acts, the date, the issuer and an ordinal.
 4. **The full Akoma Ntoso / ELI naming convention** (`/akn/dz/act/…!main`). Interoperable, but heavier (component and portion naming). Not needed until data is exchanged with other systems. The URIs of option 3 use the same components, so a mapping stays possible.
 
-## Decision (proposed)
+## Decision
 
 Adopt option 3. The scheme is specified in `docs/milestones/m01/i01-document-identity.md`.
 
@@ -37,7 +38,7 @@ Adopt option 3. The scheme is specified in `docs/milestones/m01/i01-document-ide
 - Each Expression records `is_original` (Arabic for JORA, OBS-023) and `translation_of`. A Work may have a single Expression (OBS-003).
 - Arabic-to-French linking uses publication evidence (same JORA issue and position) or human validation, never a reference-number match in Arabic text (OBS-024).
 - Consolidated editions (DGI codes) are not Works. They are Compilations, linked to the Works they consolidate (`LD-05`).
-- On acceptance, these invariants become rules `ID-01` – `ID-03` in a new identity rule domain: URIs immutable and never reused, type mandatory in Work identity, Item = SHA-256.
+- The invariants are rules `ID-01` (URIs immutable, never reused), `ID-02` (type mandatory in Work identity) and `ID-03` (Item = SHA-256) in `rules/identity.md`.
 
 ## Revisit when
 

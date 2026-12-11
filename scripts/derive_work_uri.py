@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive canonical Work URIs for inventory rows (M01 I-01, ADR-006 proposed).
+"""Derive canonical Work URIs for inventory rows (M01 I-01, ADR-006, ID-01..ID-03).
 
 Grammar (docs/milestones/m01/i01-document-identity.md):
   numbered work    /dz/{type}/{yyyy}/{n}
