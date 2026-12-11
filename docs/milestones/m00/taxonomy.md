@@ -4,7 +4,7 @@
 
 ## Structure
 
-- **9 domains / 39 subdomains.** TAX and PUB (phase A), COM (B), BNK and INV (C), then CUS, ACC, EMP and SEC (D). Phases follow ADR-003, which is *proposed*.
+- **9 domains / 39 subdomains.** TAX and PUB (phase A), COM (B), BNK and INV (C), then CUS, ACC, EMP and SEC (D). Phases follow ADR-003 (accepted).
 - **17 document types**, each mapped to exactly one of 6 **authority classes**: primary legislation, regulatory, consolidated, administrative guidance, jurisprudence and secondary (`LD-05`).
 - **Gazette issue** is a container type and a first-class entity, not an attachment.
 
