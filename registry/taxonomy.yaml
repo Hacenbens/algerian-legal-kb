@@ -1,0 +1,125 @@
+# D00.02 — Legal domain taxonomy and document types (machine-readable, operative per PR-03).
+# A document may belong to several domains (many-to-many). Authority classes: LD-05.
+version: 0.1.0
+date: 2026-12-11
+
+domains:
+  - id: TAX
+    code: "01"
+    label: {fr: "Fiscalité et législation fiscale", ar: "الجباية والتشريع الجبائي"}
+    phase: A
+    subdomains:
+      - {id: TAX.IRG, fr: "Impôt sur le revenu global (IRG)"}
+      - {id: TAX.IBS, fr: "Impôt sur les bénéfices des sociétés (IBS)"}
+      - {id: TAX.TVA, fr: "Taxe sur la valeur ajoutée (TVA)"}
+      - {id: TAX.LOCAL, fr: "Taxe foncière et autres impôts et taxes"}
+      - {id: TAX.PROC, fr: "Procédures et contentieux fiscaux"}
+      - {id: TAX.REG, fr: "Enregistrement et timbre"}
+      - {id: TAX.LF, fr: "Dispositions des lois de finances"}
+  - id: PUB
+    code: "01b"
+    label: {fr: "Finances publiques et budget", ar: "المالية العمومية والميزانية"}
+    phase: A
+    subdomains:
+      - {id: PUB.LF, fr: "Lois de finances et lois de finances complémentaires"}
+      - {id: PUB.LRB, fr: "Loi portant règlement budgétaire"}
+  - id: COM
+    code: "02"
+    label: {fr: "Droit commercial et des sociétés", ar: "القانون التجاري وقانون الشركات"}
+    phase: B
+    subdomains:
+      - {id: COM.CODE, fr: "Code de commerce"}
+      - {id: COM.SOC, fr: "Sociétés commerciales (SARL, SPA, autres formes)"}
+      - {id: COM.RC, fr: "Registre du commerce et BOAL"}
+      - {id: COM.CONTR, fr: "Contrats commerciaux"}
+      - {id: COM.INSOLV, fr: "Faillite, règlement judiciaire et restructuration"}
+  - id: BNK
+    code: "03"
+    label: {fr: "Réglementation bancaire et financière", ar: "التنظيم المصرفي والمالي"}
+    phase: C
+    subdomains:
+      - {id: BNK.LMB, fr: "Loi monétaire et bancaire"}
+      - {id: BNK.INST, fr: "Établissements bancaires et financiers"}
+      - {id: BNK.PAY, fr: "Systèmes et moyens de paiement"}
+      - {id: BNK.FX, fr: "Réglementation des changes"}
+      - {id: BNK.PRUD, fr: "Normes prudentielles"}
+      - {id: BNK.AML, fr: "Lutte contre le blanchiment et le financement du terrorisme"}
+      - {id: BNK.ISL, fr: "Finance islamique"}
+  - id: INV
+    code: "04"
+    label: {fr: "Investissement et incitations", ar: "الاستثمار والتحفيزات"}
+    phase: C
+    subdomains:
+      - {id: INV.LAW, fr: "Loi relative à l'investissement"}
+      - {id: INV.INC, fr: "Avantages et régimes incitatifs"}
+      - {id: INV.AAPI, fr: "Cadre AAPI et enregistrement des investissements"}
+      - {id: INV.ZONES, fr: "Zones économiques"}
+  - id: CUS
+    code: "05"
+    label: {fr: "Douanes et commerce extérieur", ar: "الجمارك والتجارة الخارجية"}
+    phase: D
+    subdomains:
+      - {id: CUS.CODE, fr: "Code des douanes"}
+      - {id: CUS.PROC, fr: "Procédures d'import/export"}
+      - {id: CUS.DUTY, fr: "Droits et taxes douaniers"}
+      - {id: CUS.TRADE, fr: "Réglementation du commerce extérieur"}
+  - id: ACC
+    code: "06"
+    label: {fr: "Comptabilité et information financière", ar: "المحاسبة والإعلام المالي"}
+    phase: D
+    subdomains:
+      - {id: ACC.SCF, fr: "Système comptable financier (SCF)"}
+      - {id: ACC.OBL, fr: "Obligations comptables et états financiers"}
+      - {id: ACC.AUD, fr: "Commissariat aux comptes et audit"}
+  - id: EMP
+    code: "07"
+    label: {fr: "Travail et sécurité sociale", ar: "العمل والضمان الاجتماعي"}
+    phase: D
+    subdomains:
+      - {id: EMP.LAB, fr: "Relations de travail"}
+      - {id: EMP.SS, fr: "Sécurité sociale et obligations de l'employeur"}
+  - id: SEC
+    code: "08"
+    label: {fr: "Réglementations sectorielles", ar: "التنظيمات القطاعية"}
+    phase: D
+    subdomains:
+      - {id: SEC.INS, fr: "Assurances"}
+      - {id: SEC.MKT, fr: "Marchés financiers (COSOB)"}
+      - {id: SEC.TEL, fr: "Télécommunications"}
+      - {id: SEC.NRG, fr: "Énergie"}
+      - {id: SEC.PHA, fr: "Activités pharmaceutiques"}
+
+authority_classes:
+  primary_legislation: "Enacted instrument as published in the Journal officiel"
+  regulatory: "Binding regulatory act of an authority (e.g. Banque d'Algérie regulation)"
+  consolidated: "Compilation or updated code produced by an administration — not itself enacted"
+  administrative_guidance: "Circulars, notes, instructions to services, guides — not a source of obligations for third parties unless a text says so"
+  jurisprudence: "Court decisions"
+  secondary: "Institutional explanations, FAQs, commentary"
+
+document_types:
+  - {id: constitution,        fr: "Constitution",               ar: "الدستور",            class: primary_legislation}
+  - {id: organic_law,         fr: "Loi organique",              ar: "قانون عضوي",          class: primary_legislation}
+  - {id: law,                 fr: "Loi",                        ar: "قانون",              class: primary_legislation}
+  - {id: ordinance,           fr: "Ordonnance",                 ar: "أمر",                class: primary_legislation}
+  - {id: presidential_decree, fr: "Décret présidentiel",        ar: "مرسوم رئاسي",         class: primary_legislation}
+  - {id: executive_decree,    fr: "Décret exécutif",            ar: "مرسوم تنفيذي",        class: primary_legislation}
+  - {id: ministerial_order,   fr: "Arrêté (ministériel, interministériel)", ar: "قرار",   class: primary_legislation}
+  - {id: decision,            fr: "Décision",                   ar: "مقرر",               class: primary_legislation}
+  - {id: treaty,              fr: "Convention internationale ratifiée", ar: "اتفاقية دولية", class: primary_legislation}
+  - {id: bank_regulation,     fr: "Règlement (Banque d'Algérie)", ar: "نظام",             class: regulatory}
+  - {id: bank_instruction,    fr: "Instruction (Banque d'Algérie)", ar: "تعليمة",          class: regulatory}
+  - {id: note_to_banks,       fr: "Note aux banques",           ar: "مذكرة",              class: administrative_guidance}
+  - {id: circular,            fr: "Circulaire",                 ar: "منشور",              class: administrative_guidance}
+  - {id: consolidated_code,   fr: "Code consolidé / mis à jour", ar: "قانون مجمع",         class: consolidated}
+  - {id: court_decision,      fr: "Arrêt / décision de justice", ar: "قرار قضائي",        class: jurisprudence}
+  - {id: guide,               fr: "Guide, FAQ, note explicative", ar: "دليل",              class: secondary}
+
+container_types:
+  - {id: gazette_issue, fr: "Numéro du Journal officiel", note: "First-class entity: a Gazette issue contains many documents; it is not an attachment of one document."}
+
+classification_rules:
+  - "A document has exactly one document_type and therefore one authority class (LD-05)."
+  - "A document has one or more domains; a Finance Law typically spans TAX, PUB, CUS, INV."
+  - "The Arabic and French editions are language manifestations of one legal document, linked, never merged or assumed identical (OBS-003: one may be missing)."
+  - "Classification produced by a machine is stored as machine output with confidence until validated (LD-03)."
