@@ -8,7 +8,6 @@ appears here (the audit checks it); an entry leaves when an observation
 
 | item | owed because | next step |
 |---|---|---|
-| Owner acceptance of M00 | `docs/milestones/m00/README.md` | owner accepts, then M01 starts |
 | Check whether DGI, BoA and MJ PDFs and older Gazette years have a text layer | `docs/milestones/m00/reconnaissance-report.md` | one sample per source; DGI is now permitted (ADR-004) |
 | Inspect Customs (P2) and Ministry of Commerce (P2) | `docs/milestones/m00/reconnaissance-report.md` | browser inspection (Customs needs a pinned intermediate, OBS-005) |
 | Model documents that exist in only one language | OBS-003 | Milestone 01 data model |

@@ -10,8 +10,8 @@ Status per milestone lives in `docs/milestones/<mNN>/README.md`.
 
 | id | milestone | key deliverables | acceptance criterion | status |
 |---|---|---|---|---|
-| M00 | Research and scope definition | charter, taxonomy, source registry, document inventory, requirements, reconnaissance report | a defined and prioritised collection of real documents to ingest; see the full checklist in `docs/milestones/m00/README.md` | **criteria met — awaiting owner acceptance** |
-| M01 | Legal data architecture | conceptual model, ERD, data dictionary, PostgreSQL schema, versioning and amendment model, bilingual manifestations | we can represent a law, its articles, its amendments and its historical versions without losing their relationships | not started |
+| M00 | Research and scope definition | charter, taxonomy, source registry, document inventory, requirements, reconnaissance report | a defined and prioritised collection of real documents to ingest; see the full checklist in `docs/milestones/m00/README.md` | **accepted 2026-12-11** |
+| M01 | Legal data architecture | conceptual model, ERD, data dictionary, PostgreSQL schema, versioning and amendment model, bilingual manifestations | we can represent a law, its articles, its amendments and its historical versions without losing their relationships | **in progress** (`docs/milestones/m01/README.md`) |
 | M02 | Source ingestion pipeline | connectors, downloaders, document registry, duplicate detection, original-file storage, scheduled monitoring | a newly discovered legal document is collected and registered automatically | not started |
 | M03 | Document processing and extraction | PDF text extraction, OCR, AR/FR processing, article detection, metadata extraction, confidence scores | a document becomes structured records that keep article references and source pages | not started |
 | M04 | Legal normalisation and versioning | reference normalisation, classification, amendment and repeal detection, temporal validity, human validation workflow | we can reconstruct which version of an article applied at a given date, when the evidence supports it | not started |

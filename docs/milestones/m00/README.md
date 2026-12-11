@@ -1,5 +1,7 @@
 # Milestone 00 — Research and scope definition
 
+> **Status: ACCEPTED by the project owner on 2026-12-11** (`PR-01`). The verdict below is the evidence it was accepted on.
+
 **KNOWLEDGE.** Entry point for M00. Plan: `docs/project-plan.md`. Scope decisions: ADR-002. Pilot order: ADR-003 (accepted). Collection permission: ADR-004.
 
 ## Deliverables
