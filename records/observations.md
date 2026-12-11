@@ -478,3 +478,37 @@ The MJ list is a secondary compilation. Whether these 5 are **all** the amendmen
 INV-0011 becomes url-verified with its Gazette issue, and the 5 amending texts are added to the inventory as a COM amendment-chain test set.
 
 **Status:** acted
+
+---
+
+### OBS-016 — A 404 at the Gazette URL pattern shows the file is absent, not that the issue was never published
+
+**Type:** data
+
+**Claim:**
+OBS-002's title ("88 issues in 2025, 85 published in 2026") states more than its measurement shows. The probes show only that the files for 2025/089–091
+and 2026/086 are absent at the OBS-001 pattern on 2026-12-11. A 404 can also mean an archive gap, a late upload or a different file name.
+
+**Scope:**
+How JORADP 404 responses are interpreted (OBS-002, OBS-003).
+
+**Measurement:**
+The evidence for "088 is the last 2025 issue": 3 of 3 consecutive higher numbers absent (089–091), and the 088 issue date is 31 Dec 2025 (OBS-012).
+This is consistent with 088 being the last issue, but it does not prove it. No probe distinguishes "not published" from "not online".
+
+**Method:**
+Re-reading of the OBS-002 and OBS-012 evidence; no new requests.
+
+**Source / snapshot:**
+OBS-002, OBS-012; external review of the ledger, 2026-12-11.
+
+**Implication:**
+Connectors must record *discovery status* (found, absent at the URL, error) separately from *publication status*, and must never infer non-publication from a 404.
+The same applies to the Arabic gaps in OBS-003.
+
+**Decision:**
+Knowledge documents restate the 2025/2026 counts as "last file found" rather than "issues published". The discovery-versus-publication distinction is an M02 input.
+
+**Status:** acted
+
+**Supersedes:** OBS-002 — the measurement stands; the title's "88 issues" and "85 published" overstate it.
