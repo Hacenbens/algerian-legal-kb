@@ -31,4 +31,5 @@ Known limits of dataset B: whether MJ's list of 5 amendments is complete is not 
 
 | investigation | status |
 |---|---|
-| I-01 – I-06 | not started |
+| I-01 document identity | **done**: [i01-document-identity.md](i01-document-identity.md); ADR-006 proposed, awaiting the owner |
+| I-02 – I-06 | not started |
