@@ -15,7 +15,7 @@ options
 |---|---|---|---|
 | [ADR-001](ADR-001-adopt-the-governed-context-scaffold.md) | Govern the repository with four document kinds, a context router and two record series | **accepted** | 2026-12-11 |
 | [ADR-002](ADR-002-project-direction-for-milestone-00.md) | Cover Algerian business law in AR and FR, with hybrid validation, for research and AI consumers | **accepted** | 2026-12-11 |
-| [ADR-003](ADR-003-pilot-vertical-fiscal-first.md) | Build the first vertical slice on fiscal legislation | proposed | 2026-12-11 |
+| [ADR-003](ADR-003-pilot-vertical-fiscal-first.md) | Build the first vertical slice on fiscal legislation | **accepted** | 2026-12-11 |
 | [ADR-004](ADR-004-grant-automated-collection-joradp-dgi.md) | Grant automated collection from JORADP and DGI | **accepted** | 2026-12-11 |
 
 ## When to write one

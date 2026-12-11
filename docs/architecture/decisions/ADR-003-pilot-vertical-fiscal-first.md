@@ -2,7 +2,8 @@
 
 | | |
 |---|---|
-| status | **proposed** — awaiting the project owner's acceptance (PR-01) |
+| status | accepted |
+| decided by | the project owner (human), in writing on 2026-12-11 (`PR-01`) |
 | date | 2026-12-11 |
 | supersedes | — |
 | superseded by | — |
@@ -11,7 +12,7 @@
 ## Context
 
 ADR-002 fixes a wide scope (8 domains). Ingesting all of it at once would delay the first end-to-end, testable pipeline.
-The planning conversation recommended an order. The owner has not confirmed it.
+The planning conversation recommended an order. The owner accepted it on 2026-12-11.
 
 ## Options considered
 
@@ -19,13 +20,13 @@ The planning conversation recommended an order. The owner has not confirmed it.
 2. **Banking first.** BoA exposes clean thematic PDF listings (OBS-009), which makes collection easy. The corpus is smaller and has fewer amendment chains, so it is a weaker test of versioning.
 3. **All P0 sources in breadth.** Fastest coverage, but no single domain gets validated end to end.
 
-## Decision (proposed)
+## Decision
 
 Build the first vertical slice on fiscal legislation: Finance Laws 2025 and 2026 from JORADP, plus the DGI 2025 and 2026 codes.
 
 ## Consequences
 
-Inventory priorities (`registry/document-inventory.csv`, column `phase`) follow this order. If the ADR is rejected, only that column changes.
+Inventory priorities (`registry/document-inventory.csv`, column `phase`) follow this order. Phase B (commercial) already has a test set: the Code de commerce and its amendment chain (OBS-015).
 
 ## Revisit when
 
