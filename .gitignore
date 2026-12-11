@@ -1,0 +1,4 @@
+# Collected original files are irreplaceable evidence (PR-04, SC-03) but are not
+# versioned in git; their hashes and provenance are in registry/collected-files.csv.
+# The durable store is chosen in M02.
+data/originals/

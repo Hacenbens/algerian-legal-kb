@@ -1,0 +1,2 @@
+file_id,inventory_id,source_id,source_url,local_path,sha256,size_bytes,content_type,http_last_modified,retrieved_at,pdf_creator,pdf_pages,text_layer,approved_by,evidence
+FILE-0001,INV-0001,JORADP,https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025088.pdf,data/originals/joradp/2025/F2025088.pdf,e1f074005b7b3504029f06e972dd1f2550f2f1bf1fdc845dc7bfaaf81e977be2,430583,application/pdf,2026-01-04T12:56:50Z,2026-12-11T16:24:38Z,QuarkXPress 20.0.2 / Acrobat Distiller 21.0,94,yes (born-digital),owner 2026-12-11,OBS-012;OBS-013
