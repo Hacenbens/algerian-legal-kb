@@ -14,3 +14,332 @@ Status: `acted` implemented · `open` decision still needed · `blocked` externa
 ---
 
 <!-- Entries below, oldest first. Format: .claude/skills/record-observation/templates/observation-entry.md -->
+
+---
+
+### OBS-001 — JORADP Gazette PDFs follow a deterministic URL per language, year and issue
+
+**Type:** environment
+
+**Claim:**
+Official Gazette issues are served as PDFs at
+`https://www.joradp.dz/FTP/JO-FRANCAIS/{YYYY}/F{YYYY}{NNN}.pdf` (French) and
+`https://www.joradp.dz/FTP/jo-arabe/{YYYY}/A{YYYY}{NNN}.pdf` (Arabic), where NNN is the
+zero-padded issue number.
+
+**Scope:**
+www.joradp.dz Gazette archive (issues listed under Measurement).
+
+**Measurement:**
+10 of 10 French probes (2025/088, 1990/001, 2026/001, 050, 080, 085, 1962–1965/001) and 9 of 9 Arabic probes for
+issues 1964 or later (2025/088, 2026/001, 050, 080, 085, 1964–1965/001, 002) returned `200` (2025/088 checked as `application/pdf`);
+2025/088 is 430,583 B (FR) and 745,949 B (AR). The path fragments `FTP/jo-francais/` and
+`FTP/jo-arabe/` also appear in the site's own `/JVS/Journal.js`.
+
+**Method:**
+`curl -sS -I -L -A Mozilla/5.0 https://www.joradp.dz/FTP/JO-FRANCAIS/2025/F2025088.pdf` (same for each issue);
+`curl -sS https://www.joradp.dz/JVS/Journal.js | grep -oiE 'FTP[^"\x27 ;]*'`
+
+**Source / snapshot:**
+www.joradp.dz, probed 2026-12-11.
+
+**Implication:**
+Gazette discovery can be done by issue enumeration; no HTML scraping is required for E01.
+
+**Decision:**
+Adopt issue enumeration as the JORADP discovery method in the source registry (D00.03).
+
+**Status:** acted
+
+---
+
+### OBS-002 — Gazette issue counts: 88 issues in 2025, 85 published in 2026 so far
+
+**Type:** environment
+
+**Claim:**
+Issue 088 is the last 2025 issue present at the OBS-001 URL pattern, and issue 085 is the latest 2026 issue present on 2026-12-11.
+
+**Scope:**
+JORADP 2025 and 2026, both languages.
+
+**Measurement:**
+2025: 088 → 200 (FR, AR); 089, 090, 091 → 404 (FR, AR): 6 of 6 absent.
+2026: 085 → 200 (FR, AR); 086 → 404 (FR), found by binary search over 85–120.
+
+**Method:**
+HEAD requests as in OBS-001; binary search on the FR 2026 issue number, then a check that the AR file exists for the result.
+
+**Source / snapshot:**
+www.joradp.dz, 2026-12-11.
+
+**Implication:**
+New-issue monitoring = probe `last_known + 1` per language. The planning conversation's claim that Law 25-17 (Finance Law 2026)
+is in issue 88 of 31 Dec 2025 is *consistent* with 088 being the year's last issue, but the issue's content was **not** checked.
+
+**Decision:**
+Inventory row for Law 25-17 keeps `verification = unverified-claim` until the PDF is read.
+
+**Status:** open
+
+---
+
+### OBS-003 — Arabic Gazette PDFs are absent at the URL pattern for 1962–1963 issues tested
+
+**Type:** data
+
+**Claim:**
+For 1962 and 1963, the Arabic URL pattern returns 404 for the issues tested, while the French PDFs exist; from 1964 both exist.
+
+**Scope:**
+Issues 001 and 002 of 1962–1965 (Arabic), issue 001 (French).
+
+**Measurement:**
+AR: 1962/001, 1962/002, 1963/001, 1963/002 → 4 of 4 `404`; 1964/001, 1964/002, 1965/001, 1965/002 → 4 of 4 `200`.
+FR 001 for 1962–1965 → 4 of 4 `200`.
+
+**Method:**
+HEAD requests as in OBS-001.
+
+**Source / snapshot:**
+www.joradp.dz, 2026-12-11.
+
+**Implication:**
+Bilingual pairing cannot be assumed for all years; a document may have only one language manifestation in the archive.
+Why the Arabic files are missing (not published, not digitised or published elsewhere) is **not** established.
+
+**Decision:**
+The data model must allow a legal document with one language manifestation (input to Milestone 01).
+
+**Status:** open
+
+---
+
+### OBS-004 — JORADP publishes no robots.txt and exposes no Gazette PDF links in static HTML
+
+**Type:** environment
+
+**Claim:**
+`/robots.txt` is not found, and the home and SGG pages are JavaScript-driven, with no direct Gazette PDF `href`s.
+
+**Scope:**
+`/robots.txt`, `/HFR/Accueil.htm`, `/hfr/Sgg.htm`.
+
+**Measurement:**
+robots.txt → 404. `href="….pdf"` count: Accueil 0 and Sgg 0; Sgg contains only 2 `/TRV/*.pdf` strings (F2004B03, F2024B01).
+
+**Method:**
+`curl -sS -o robots.txt -w '%{http_code}' https://www.joradp.dz/robots.txt`; `grep -oiE 'href="[^"]+\.pdf"'` on the saved pages.
+
+**Source / snapshot:**
+www.joradp.dz, 2026-12-11.
+
+**Implication:**
+There is no machine-readable crawl policy, so permission to collect must come from terms of use or the institution.
+
+**Decision:**
+Legal feasibility of bulk collection from JORADP stays unestablished; it is a human decision.
+
+**Status:** open
+
+---
+
+### OBS-005 — Two institutional hosts serve incomplete TLS certificate chains
+
+**Type:** environment
+
+**Claim:**
+www.bank-of-algeria.dz and www.douane.gov.dz do not send the intermediate certificate, so a standard client such as curl/OpenSSL fails verification.
+
+**Scope:**
+The 11 hosts probed during Milestone 00 reconnaissance.
+
+**Measurement:**
+2 of 11 hosts fail with `Verify return code: 21 (unable to verify the first certificate)`.
+BoA leaf issuer: DigiCert Global G2 TLS RSA SHA256 2020 CA1. Customs leaf issuer: Sectigo Public Server Authentication CA DV R36.
+Both pages load in a browser, which fetches the missing intermediate itself.
+
+**Method:**
+`curl -sS -L https://www.bank-of-algeria.dz/`; `echo | openssl s_client -connect www.bank-of-algeria.dz:443 -servername www.bank-of-algeria.dz`
+
+**Source / snapshot:**
+2026-12-11.
+
+**Implication:**
+Connectors for these sources need the issuer's intermediate CA added to their trust bundle. Disabling verification would let a
+tampered document enter the evidence chain.
+
+**Decision:**
+Never disable certificate verification. Supply the missing intermediate instead (to be made a rule).
+
+**Status:** acted
+
+---
+
+### OBS-006 — Two hostnames in the planning conversation do not resolve; the institutions' working hosts were identified
+
+**Type:** environment
+
+**Claim:**
+`www.dgb.gov.dz` and `www.cnrc.dz` / `cnrc.dz` do not resolve. The working hosts are `dgb.mf.gov.dz`, `dgpp.mf.gov.dz` and `sidjilcom.cnrc.dz`.
+
+**Scope:**
+DGB and CNRC entries of the source registry.
+
+**Measurement:**
+3 of 3 names do not resolve (curl error 6 / empty `getent`). 3 of 3 alternatives resolve, and their pages return 200.
+
+**Method:**
+`getent hosts <name>`; `curl -sS -L -o /dev/null -w '%{http_code}' <url>`
+
+**Source / snapshot:**
+2026-12-11.
+
+**Decision:**
+The source registry uses the resolving hosts.
+
+**Status:** acted
+
+---
+
+### OBS-007 — DGI publishes the 2026 tax codes as 6 Arabic PDFs plus a "download all" ZIP
+
+**Type:** data
+
+**Claim:**
+The DGI 2026 tax codes page lists 6 codes, all Arabic editions (`_2026_ar`), and a category download that returns `2026.zip`.
+The 2025 page lists 6 PDFs with their sizes.
+
+**Scope:**
+`/about-us-ar/actu-ar/codes-fiscaux-ar` (2026) and `/about-us-ar/actu-ar/codesefiscaux-2025` (2025) on www.mfdgi.gov.dz.
+
+**Measurement:**
+2026: 6 of 6 entries are `_ar`: Impôts Directs et Taxes Assimilées, Taxes sur le chiffre d'affaires, Procédures Fiscales,
+Impôts Indirects, Enregistrement, Timbre. The page says it was posted on 07 May 2026. The ZIP endpoint gives `200 application/octet-stream`,
+`Content-Disposition: attachment; filename="2026.zip"`. 2025: 6 "Format: PDF" entries (for example Enregistrement 2.35 MB, TCA 2.85 MB, Timbre 2.29 MB, IDTA 3.99 MB).
+
+**Method:**
+Saved the pages with curl; extracted `[…]_2026_(ar|fr)` tokens and "Format: PDF" occurrences from the text; HEAD on
+`index.php?option=com_dropfiles&task=frontfile.downloadCategory&cate_id=802&cate_name=2026`.
+
+**Source / snapshot:**
+www.mfdgi.gov.dz, 2026-12-11.
+
+**Implication:**
+French editions of the 2026 codes were not found on this page. Whether they exist elsewhere is **not** established.
+
+**Decision:**
+Inventory the 6 Arabic 2026 codes as consolidated codes (not primary legislation).
+
+**Status:** acted
+
+---
+
+### OBS-008 — The Finance Law listing is rendered dynamically; DGPP links to DGI for it
+
+**Type:** environment
+
+**Claim:**
+DGPP's "Finance Laws" page states that the laws are available at a DGI link. The DGI list (`loi-des-finances?view=frontlist&catid[0]=533`)
+contains no Finance Law titles in its static HTML.
+
+**Scope:**
+dgpp.mf.gov.dz/en/finance-laws/ and the DGI Finance Law list.
+
+**Measurement:**
+0 matches for `loi de finances … 20YY` titles in the 1,173-line DGI response (only the menu label "Loi de Finances 2026"); 5 + 9 `com_dropfiles` tokens and 2 `AJAX` tokens.
+DGPP page: 0 `.pdf` hrefs.
+
+**Method:**
+`curl -g` the listing URL; regex search of the de-tagged text.
+
+**Source / snapshot:**
+2026-12-11.
+
+**Implication:**
+Collecting Finance Laws from DGI needs either a browser-rendered fetch or the Dropfiles endpoint. JORADP (OBS-001) is the simpler and more authoritative path.
+
+**Decision:**
+Finance Laws are collected from JORADP; DGI/DGPP are secondary (P1) for them.
+
+**Status:** acted
+
+---
+
+### OBS-009 — Banque d'Algérie lists regulations as direct PDF links on thematic pages
+
+**Type:** environment
+
+**Claim:**
+The regulatory framework is organised in thematic pages that link regulation PDFs under `/stoodroa/{YYYY}/{MM}/`. Law 23-09 is at `/stoodroa/2023/08/loi.pdf`.
+
+**Scope:**
+`/cadre-legislatif-et-reglementaire/` and `/centrale-reglement/`, read through the browser (see OBS-005).
+
+**Measurement:**
+`/centrale-reglement/`: 7 PDF links, including Règlements 2012-01, 2011-07, 2008-01, 96-07 and 92-03.
+`/cadre-legislatif-et-reglementaire/`: 223 links, 1 PDF (Law 23-09, "du 21 juin 2023" in the link text), plus links to thematic regulation pages,
+"Les Instructions" and "Les notes aux banques".
+
+**Method:**
+Chrome on 2026-12-11: `document.querySelectorAll('a[href]')` filtered on `.pdf`.
+
+**Source / snapshot:**
+www.bank-of-algeria.dz, 2026-12-11.
+
+**Decision:**
+Register BoA as a regulatory source with discovery by thematic page listing; regulation, instruction and note are separate document types.
+
+**Status:** acted
+
+---
+
+### OBS-010 — Ministry of Justice portal: a "Commerce et affaires" section, 7 PDF links on the home page, robots.txt errors
+
+**Type:** environment
+
+**Claim:**
+droit.mjustice.dz redirects to droit.mjustice.gov.dz. The French home page has sections for Constitution, Codes, Conventions, Jurisprudence (Cour suprême, Conseil d'État)
+and "Commerce et affaires", and links 7 PDFs. robots.txt does not answer normally.
+
+**Measurement:**
+7 `.pdf` mentions on `/fr/`, including `/sites/default/files/revision_Constitution_jo_22_2026_fr.pdf`, `ACivil.pdf` and `code_famille.pdf`.
+`/robots.txt` → 301 on the old host, then `500 Internal Server Error` on the .gov host.
+
+**Method:**
+curl of `/fr/` and `/robots.txt`; grep of the PDF hrefs; text search for the section labels.
+
+**Source / snapshot:**
+2026-12-11.
+
+**Decision:**
+Register as a P1 consolidated/secondary source for commercial law.
+
+**Status:** acted
+
+---
+
+### OBS-011 — robots.txt of AAPI, DGI and the Ministry of Commerce do not disallow content paths
+
+**Type:** environment
+
+**Claim:**
+AAPI disallows only `/wp-admin/` and one plugin JSON file. DGI disallows only Joomla system directories. The Ministry of Commerce disallows nothing.
+
+**Measurement:**
+3 of 3 robots.txt files returned 200. 0 disallow rules on content paths.
+AAPI declares a sitemap: `https://aapi.dz/wp-sitemap.xml`. The AAPI page cites "loi n° 22-18 relative à l'investissement du 24 juillet 2022" (3 mentions of 22-18).
+
+**Method:**
+`curl https://<host>/robots.txt`; grep of `User-agent|Disallow|Sitemap`.
+
+**Source / snapshot:**
+2026-12-11.
+
+**Implication:**
+robots.txt is a technical permission, not a reuse licence. The terms of use were not reviewed.
+
+**Decision:**
+none yet. The terms-of-use review is open work.
+
+**Status:** open
